@@ -1,0 +1,332 @@
+import React, { useState } from 'react';
+import {
+  LayoutDashboard,
+  Building2,
+  Map,
+  Layers,
+  Images,
+  ShieldCheck,
+  TrendingUp,
+  Briefcase,
+  FileText,
+  Calculator,
+  Globe2,
+  Presentation,
+} from 'lucide-react';
+import { CurrencyCode, FX_RATES, SobhaUnit } from './data/sobhaData';
+import {
+  ALL_EXCEL_UNITS,
+  INITIAL_PROJECT_UNITS,
+  ProjectId,
+  SOBHA_PROJECTS,
+} from './data/projectsRegistry';
+import { DashboardView, NavSection } from './components/DashboardView';
+import { PortfolioOverview } from './components/PortfolioOverview';
+import { PitchDeckView } from './components/PitchDeckView';
+import { InventoryView } from './components/InventoryView';
+import { MasterPlanView } from './components/MasterPlanView';
+import {
+  FinishingSpecsView,
+  FloorPlansView,
+  GalleryView,
+} from './components/ShowcaseViews';
+import { PaymentPlanModal } from './components/PaymentPlanModal';
+import { ProposalModal } from './components/ProposalModal';
+import {
+  BrokersView,
+  ReservationModal,
+  RoiCalculatorView,
+} from './components/RoiAndBrokersViews';
+
+type ExtendedNav = NavSection | 'portfolio' | 'pitch';
+
+const NAV_ITEMS: Array<{ id: ExtendedNav; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: 'dashboard', label: 'Command', icon: LayoutDashboard },
+  { id: 'portfolio', label: 'All Dubai Projects (10)', icon: Globe2 },
+  { id: 'inventory', label: 'Live Inventory', icon: Building2 },
+  { id: 'masterplan', label: 'Master Plan', icon: Map },
+  { id: 'floorplans', label: 'Floor & Unit Plans', icon: Layers },
+  { id: 'gallery', label: 'Gallery', icon: Images },
+  { id: 'specs', label: 'Finishing Specs', icon: ShieldCheck },
+  { id: 'roi', label: 'ROI & Yield', icon: TrendingUp },
+  { id: 'brokers', label: 'Brokers', icon: Briefcase },
+  { id: 'pitch', label: 'Pitch Deck & Offer', icon: Presentation },
+];
+
+export default function App() {
+  const [activeProjectId, setActiveProjectId] = useState<ProjectId>('sobha-central');
+  const [section, setSection] = useState<ExtendedNav>('dashboard');
+  const [currency, setCurrency] = useState<CurrencyCode>('AED');
+  const [projectUnitsMap, setProjectUnitsMap] = useState<Record<ProjectId, SobhaUnit[]>>(
+    INITIAL_PROJECT_UNITS
+  );
+  const [selectedUnitByProject, setSelectedUnitByProject] = useState<Record<string, SobhaUnit>>(
+    Object.fromEntries(SOBHA_PROJECTS.map((p) => [p.id, INITIAL_PROJECT_UNITS[p.id][0]]))
+  );
+  const [towerFilter, setTowerFilter] = useState<string>('ALL');
+
+  const [proposalUnit, setProposalUnit] = useState<SobhaUnit | null>(null);
+  const [paymentPlanUnit, setPaymentPlanUnit] = useState<SobhaUnit | null>(null);
+  const [reservationUnit, setReservationUnit] = useState<SobhaUnit | null>(null);
+
+  const activeProject = SOBHA_PROJECTS.find((p) => p.id === activeProjectId) || SOBHA_PROJECTS[0];
+  const activeUnits = projectUnitsMap[activeProjectId];
+  const selectedUnit = selectedUnitByProject[activeProjectId] || activeUnits[0];
+
+  const handleSelectUnit = (u: SobhaUnit) => {
+    setSelectedUnitByProject((prev) => ({ ...prev, [activeProjectId]: u }));
+  };
+
+  const handleToggleHold = (unitNo: string) => {
+    setProjectUnitsMap((prev) => ({
+      ...prev,
+      [activeProjectId]: prev[activeProjectId].map((u) => {
+        if (u.unitNo !== unitNo || u.status === 'Sold') return u;
+        if (u.status === 'Hold') {
+          return { ...u, status: 'Available', heldBy: undefined, heldAt: undefined };
+        }
+        return {
+          ...u,
+          status: 'Hold',
+          heldBy: 'Sales Director (Executive Lock)',
+          heldAt: 'Just now · 24h Atomic Lock',
+        };
+      }),
+    }));
+  };
+
+  const handleConfirmHold = (unitNo: string) => {
+    setProjectUnitsMap((prev) => ({
+      ...prev,
+      [activeProjectId]: prev[activeProjectId].map((u) =>
+        u.unitNo === unitNo
+          ? { ...u, status: 'Hold', heldBy: 'EOI Reserved · Sales Director', heldAt: 'Just now · 24h Lock' }
+          : u
+      ),
+    }));
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#0D1626]">
+      {/* Executive Obsidian Header with Multi-Project Switcher */}
+      <header className="no-print sticky top-0 z-40 bg-[#0D1626] text-white border-b border-[#C5A059]/30 shadow-md">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
+          <div className="min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+            {/* Brand + Multi-Project Switcher */}
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setSection('dashboard')}
+                className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+              >
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#8B6F38] flex items-center justify-center font-serif-luxury text-xl font-bold text-[#0D1626] shadow-xs">
+                  S
+                </div>
+                <div>
+                  <div className="font-serif-luxury text-xl font-bold tracking-[0.14em] leading-none text-white">
+                    SOBHA <span className="text-[#C5A059]">REALTY</span>
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-0.5">
+                    Multi-Project SOS Platform
+                  </div>
+                </div>
+              </button>
+
+              {/* Active Project Switcher Dropdown (All 10 Dubai + 2 UAQ Projects) */}
+              <div className="flex items-center gap-2">
+                <select
+                  aria-label="Select Sobha Project"
+                  value={activeProjectId}
+                  onChange={(e) => {
+                    setActiveProjectId(e.target.value as ProjectId);
+                    setTowerFilter('ALL');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-[#16233B] border border-[#C5A059]/45 text-[#E5C98B] text-xs font-bold cursor-pointer focus:outline-none focus:border-[#C5A059]"
+                >
+                  <optgroup label="Dubai Projects (10 Developments · 3,629 Units)">
+                    {SOBHA_PROJECTS.filter((p) => p.emirate === 'Dubai').map((p) => (
+                      <option key={p.id} value={p.id} className="bg-[#0D1626] text-white">
+                        {p.name} ({projectUnitsMap[p.id].length.toLocaleString()} units)
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Umm Al Quwain Projects (2 Developments · 1,809 Units)">
+                    {SOBHA_PROJECTS.filter((p) => p.emirate === 'Umm Al Quwain').map((p) => (
+                      <option key={p.id} value={p.id} className="bg-[#0D1626] text-white">
+                        {p.name} ({projectUnitsMap[p.id].length.toLocaleString()} units)
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            {/* Right Controls */}
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPaymentPlanUnit(selectedUnit)}
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-100 cursor-pointer"
+              >
+                <Calculator className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>60/40 Plan</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setProposalUnit(selectedUnit)}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626] text-xs font-bold cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span className="whitespace-nowrap">Proposal · {selectedUnit.unitNo}</span>
+              </button>
+
+              <div className="inline-flex p-0.5 rounded-lg bg-white/10 border border-white/15">
+                {(Object.keys(FX_RATES) as CurrencyCode[]).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setCurrency(code)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-mono-num font-bold cursor-pointer ${
+                      currency === code ? 'bg-[#C5A059] text-[#0D1626]' : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <nav className="flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5 scrollbar-thin">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = section === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSection(item.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
+                    active
+                      ? 'bg-[#C5A059]/20 text-[#E5C98B] border border-[#C5A059]/45'
+                      : 'text-slate-300 hover:text-white hover:bg-white/8 border border-transparent'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        {section === 'dashboard' && (
+          <DashboardView
+            project={activeProject}
+            units={activeUnits}
+            excelCount={ALL_EXCEL_UNITS.length}
+            selectedUnit={selectedUnit}
+            currency={currency}
+            onNavigate={setSection}
+            onSelectTowerFilter={setTowerFilter}
+            onOpenProposal={setProposalUnit}
+            onOpenPaymentPlan={setPaymentPlanUnit}
+            onOpenReservation={setReservationUnit}
+          />
+        )}
+
+        {section === 'portfolio' && (
+          <PortfolioOverview
+            projectUnitsMap={projectUnitsMap}
+            activeProjectId={activeProjectId}
+            currency={currency}
+            onSelectProject={(id) => {
+              setActiveProjectId(id);
+              setTowerFilter('ALL');
+              setSection('dashboard');
+            }}
+          />
+        )}
+
+        {section === 'inventory' && (
+          <InventoryView
+            project={activeProject}
+            units={activeUnits}
+            currency={currency}
+            initialTowerFilter={towerFilter}
+            onToggleHold={handleToggleHold}
+            onSelectUnit={handleSelectUnit}
+            onOpenProposal={setProposalUnit}
+            onOpenPaymentPlan={setPaymentPlanUnit}
+            onOpenReservation={setReservationUnit}
+            onOpenRoi={(u) => {
+              handleSelectUnit(u);
+              setSection('roi');
+            }}
+          />
+        )}
+
+        {section === 'masterplan' && (
+          <MasterPlanView
+            project={activeProject}
+            units={activeUnits}
+            currency={currency}
+            onFilterTowerInInventory={(code) => {
+              setTowerFilter(code);
+              setSection('inventory');
+            }}
+          />
+        )}
+
+        {section === 'floorplans' && (
+          <FloorPlansView
+            project={activeProject}
+            units={activeUnits}
+            currency={currency}
+            onOpenInventory={() => {
+              setTowerFilter('ALL');
+              setSection('inventory');
+            }}
+          />
+        )}
+        {section === 'gallery' && <GalleryView project={activeProject} />}
+        {section === 'specs' && <FinishingSpecsView project={activeProject} />}
+        {section === 'roi' && (
+          <RoiCalculatorView project={activeProject} unit={selectedUnit} currency={currency} />
+        )}
+        {section === 'brokers' && <BrokersView unit={selectedUnit} currency={currency} />}
+        {section === 'pitch' && (
+          <PitchDeckView
+            currency={currency}
+            onJumpToPortfolio={() => setSection('portfolio')}
+          />
+        )}
+      </main>
+
+      <footer className="no-print border-t border-[#E6E2D8] bg-white py-4 px-6 text-center text-xs text-slate-500">
+        <span className="font-semibold text-[#0D1626]">Sobha Realty · {activeProject.name}</span> · Multi-Project Sales Operating System · {activeProject.location} · www.sobharealty.com
+      </footer>
+
+      <PaymentPlanModal
+        project={activeProject}
+        unit={paymentPlanUnit}
+        currency={currency}
+        onClose={() => setPaymentPlanUnit(null)}
+      />
+      <ProposalModal
+        project={activeProject}
+        unit={proposalUnit}
+        currency={currency}
+        onClose={() => setProposalUnit(null)}
+      />
+      <ReservationModal
+        unit={reservationUnit}
+        currency={currency}
+        onClose={() => setReservationUnit(null)}
+        onConfirmHold={handleConfirmHold}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,511 @@
+{
+  "downtown-uaq" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/downtown-uaq\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "downtown-uaq-fp-1",
+        "pageLabel" : "Page 50",
+        "pdf" : "\/assets\/sobha\/projects\/downtown-uaq\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/fp_1.jpg",
+        "title" : "Tower A — Typical Floor Plate (Green View)"
+      },
+      {
+        "id" : "downtown-uaq-fp-2",
+        "pageLabel" : "Page 51",
+        "pdf" : "\/assets\/sobha\/projects\/downtown-uaq\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/fp_2.jpg",
+        "title" : "Tower A — Typical Floor Plate (Sea View)"
+      },
+      {
+        "id" : "downtown-uaq-fp-3",
+        "pageLabel" : "Page 52",
+        "pdf" : "\/assets\/sobha\/projects\/downtown-uaq\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/fp_3.jpg",
+        "title" : "1-Bedroom Apartment Type A (with Powder Room & Balcony)"
+      },
+      {
+        "id" : "downtown-uaq-fp-4",
+        "pageLabel" : "Page 53",
+        "pdf" : "\/assets\/sobha\/projects\/downtown-uaq\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/fp_4.jpg",
+        "title" : "1-Bedroom Apartment Type A Variant"
+      },
+      {
+        "id" : "downtown-uaq-fp-5",
+        "pageLabel" : "Page 81",
+        "pdf" : "\/assets\/sobha\/projects\/downtown-uaq\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/fp_5.jpg",
+        "title" : "2-Bedroom Coastal Residence Unit Plan"
+      },
+      {
+        "id" : "downtown-uaq-fp-6",
+        "pageLabel" : "Page 121",
+        "pdf" : "\/assets\/sobha\/projects\/downtown-uaq\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/fp_6.jpg",
+        "title" : "3-Bedroom Duplex \/ Signature Unit Plan"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/downtown-uaq\/hero_landscape.jpg",
+        "title" : "Downtown UAQ · Sobha Aquamont Waterfront Night Panorama"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/downtown-uaq\/hero_landscape.jpg"
+  },
+  "sobha-elwood" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-elwood\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-elwood-fp-1",
+        "pageLabel" : "Page 65",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-elwood\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/fp_1.jpg",
+        "title" : "4-Bedroom Villa Type A — Ground & First Floor Plan"
+      },
+      {
+        "id" : "sobha-elwood-fp-2",
+        "pageLabel" : "Page 67",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-elwood\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/fp_2.jpg",
+        "title" : "4-Bedroom Villa Type B — Ground & First Floor Plan"
+      },
+      {
+        "id" : "sobha-elwood-fp-3",
+        "pageLabel" : "Page 69",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-elwood\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/fp_3.jpg",
+        "title" : "4-Bedroom Villa Type C — Ground & First Floor Plan"
+      },
+      {
+        "id" : "sobha-elwood-fp-4",
+        "pageLabel" : "Page 71",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-elwood\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/fp_4.jpg",
+        "title" : "5-Bedroom Villa Type A — Ground & First Floor Plan"
+      },
+      {
+        "id" : "sobha-elwood-fp-5",
+        "pageLabel" : "Page 73",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-elwood\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/fp_5.jpg",
+        "title" : "5-Bedroom Villa Type B — Ground & First Floor Plan"
+      },
+      {
+        "id" : "sobha-elwood-fp-6",
+        "pageLabel" : "Page 75",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-elwood\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/fp_6.jpg",
+        "title" : "6-Bedroom Mansion Villa Type A — Ground & First Floor Plan"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-elwood\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-elwood\/hero.jpg",
+    "masterPlanImage" : "\/assets\/sobha\/projects\/sobha-elwood\/masterplan.jpg"
+  },
+  "sobha-hartland-2" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-hartland-2-fp-1",
+        "pageLabel" : "Page 30",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/fp_1.jpg",
+        "title" : "350 Riverside Crescent — Typical Tower Floor Plate"
+      },
+      {
+        "id" : "sobha-hartland-2-fp-2",
+        "pageLabel" : "Page 33",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/fp_2.jpg",
+        "title" : "350 Riverside Crescent — 1-Bedroom Type A (with Balcony)"
+      },
+      {
+        "id" : "sobha-hartland-2-fp-3",
+        "pageLabel" : "Page 23",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/fp_3.jpg",
+        "title" : "Skyscape Altius — Tower A Floor Plan Layout"
+      },
+      {
+        "id" : "sobha-hartland-2-fp-4",
+        "pageLabel" : "Page 28",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/fp_4.jpg",
+        "title" : "Skyvue Altier — Lagoons & Community Floor Plate"
+      },
+      {
+        "id" : "sobha-hartland-2-fp-5",
+        "pageLabel" : "Page 30",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/fp_5.jpg",
+        "title" : "Skyvue Altier — 1-Bedroom Luxe Residence Type A"
+      },
+      {
+        "id" : "sobha-hartland-2-fp-6",
+        "pageLabel" : "Page 20",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-hartland-2\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/fp_6.jpg",
+        "title" : "Sobha Estates — 5-Bedroom Mansion Villa Type A"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-hartland-2\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-hartland-2\/hero.jpg",
+    "locationMapImage" : "\/assets\/sobha\/projects\/sobha-hartland-2\/location_map.jpg",
+    "masterPlanImage" : "\/assets\/sobha\/projects\/sobha-hartland-2\/masterplan.jpg"
+  },
+  "sobha-one" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-one-fp-1",
+        "pageLabel" : "Page 36",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/fp_1.jpg",
+        "title" : "The Element at Sobha One — Typical Floor Plate (Creek View)"
+      },
+      {
+        "id" : "sobha-one-fp-2",
+        "pageLabel" : "Page 37",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/fp_2.jpg",
+        "title" : "The Element — 1-Bedroom Residence (650+ sq. ft.)"
+      },
+      {
+        "id" : "sobha-one-fp-3",
+        "pageLabel" : "Page 38",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/fp_3.jpg",
+        "title" : "The Element — 1-Bedroom Type B (with Powder Room & Balcony)"
+      },
+      {
+        "id" : "sobha-one-fp-4",
+        "pageLabel" : "Page 40",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/fp_4.jpg",
+        "title" : "The Element — 2-Bedroom Type A (with Store & Powder Room)"
+      },
+      {
+        "id" : "sobha-one-fp-5",
+        "pageLabel" : "Page 24",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/fp_5.jpg",
+        "title" : "Golf Ridges — Tower A & E Floor Plan Layout"
+      },
+      {
+        "id" : "sobha-one-fp-6",
+        "pageLabel" : "Page 27",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-one\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/fp_6.jpg",
+        "title" : "Golf Ridges — 4-Bedroom Duplex Villament Type C"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-one\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-one\/hero.jpg",
+    "locationMapImage" : "\/assets\/sobha\/projects\/sobha-one\/location_map.jpg"
+  },
+  "sobha-orbis" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-orbis\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-orbis-fp-1",
+        "pageLabel" : "Page 21",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-orbis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/fp_1.jpg",
+        "title" : "Tower B — Floor Plan Layout (Street View)"
+      },
+      {
+        "id" : "sobha-orbis-fp-2",
+        "pageLabel" : "Page 22",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-orbis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/fp_2.jpg",
+        "title" : "Tower B — Floor Plan Layout (Villa & Golf View)"
+      },
+      {
+        "id" : "sobha-orbis-fp-3",
+        "pageLabel" : "Page 31",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-orbis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/fp_3.jpg",
+        "title" : "1-Bedroom Residence Unit Plan"
+      },
+      {
+        "id" : "sobha-orbis-fp-4",
+        "pageLabel" : "Page 46",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-orbis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/fp_4.jpg",
+        "title" : "1.5-Bedroom Residence Unit Plan"
+      },
+      {
+        "id" : "sobha-orbis-fp-5",
+        "pageLabel" : "Page 63",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-orbis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/fp_5.jpg",
+        "title" : "2-Bedroom Residence Unit Plan"
+      },
+      {
+        "id" : "sobha-orbis-fp-6",
+        "pageLabel" : "Page 79",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-orbis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/fp_6.jpg",
+        "title" : "2-Bedroom Corner Suite Plan"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-orbis\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-orbis\/hero.jpg",
+    "locationMapImage" : "\/assets\/sobha\/projects\/sobha-orbis\/location_map.jpg",
+    "masterPlanImage" : "\/assets\/sobha\/projects\/sobha-orbis\/masterplan.png"
+  },
+  "sobha-seahaven" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-seahaven-fp-1",
+        "pageLabel" : "Page 26",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/fp_1.jpg",
+        "title" : "Tower A — Floor Plan Layout (Sea & Ain Dubai View)"
+      },
+      {
+        "id" : "sobha-seahaven-fp-2",
+        "pageLabel" : "Page 27",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/fp_2.jpg",
+        "title" : "3-Bedroom Apartment Type A (with Maid Room & Balcony)"
+      },
+      {
+        "id" : "sobha-seahaven-fp-3",
+        "pageLabel" : "Page 28",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/fp_3.jpg",
+        "title" : "3-Bedroom Apartment Type B (with Maid Room & Balcony)"
+      },
+      {
+        "id" : "sobha-seahaven-fp-4",
+        "pageLabel" : "Page 30",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/fp_4.jpg",
+        "title" : "2-Bedroom Apartment Type A (with Powder Room & Balcony)"
+      },
+      {
+        "id" : "sobha-seahaven-fp-5",
+        "pageLabel" : "Page 31",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/fp_5.jpg",
+        "title" : "2-Bedroom Apartment Type B (with Powder Room & Balcony)"
+      },
+      {
+        "id" : "sobha-seahaven-fp-6",
+        "pageLabel" : "Page 32",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-seahaven\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/fp_6.jpg",
+        "title" : "2-Bedroom Apartment Type C (with Powder Room & Balcony)"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-seahaven\/hero_landscape.jpg",
+        "title" : "Sobha SeaHaven · Dubai Harbour Eye-Level Tower Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-seahaven\/hero_landscape.jpg"
+  },
+  "sobha-siniya-island" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-siniya-island-fp-1",
+        "pageLabel" : "Page 47",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/fp_1.jpg",
+        "title" : "Tower Floor Plate — Park & Marina View"
+      },
+      {
+        "id" : "sobha-siniya-island-fp-2",
+        "pageLabel" : "Page 48",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/fp_2.jpg",
+        "title" : "Tower Floor Plate — Green & Sea View"
+      },
+      {
+        "id" : "sobha-siniya-island-fp-3",
+        "pageLabel" : "Page 49",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/fp_3.jpg",
+        "title" : "Tower Floor Plate — Sea & Lagoon View"
+      },
+      {
+        "id" : "sobha-siniya-island-fp-4",
+        "pageLabel" : "Page 56",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/fp_4.jpg",
+        "title" : "1-Bedroom Residence Unit Plan"
+      },
+      {
+        "id" : "sobha-siniya-island-fp-5",
+        "pageLabel" : "Page 73",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/fp_5.jpg",
+        "title" : "2-Bedroom Marina Suite Unit Plan"
+      },
+      {
+        "id" : "sobha-siniya-island-fp-6",
+        "pageLabel" : "Page 96",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-siniya-island\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/fp_6.jpg",
+        "title" : "3-Bedroom Signature Residence Plan"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-siniya-island\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-siniya-island\/hero.jpg",
+    "locationMapImage" : "\/assets\/sobha\/projects\/sobha-siniya-island\/location_map.jpg",
+    "masterPlanImage" : "\/assets\/sobha\/projects\/sobha-siniya-island\/masterplan.jpg"
+  },
+  "sobha-solis" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/sobha-solis\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "sobha-solis-fp-1",
+        "pageLabel" : "Page 44",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-solis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/fp_1.jpg",
+        "title" : "Tower B — Floor Plan Layout (Community View)"
+      },
+      {
+        "id" : "sobha-solis-fp-2",
+        "pageLabel" : "Page 46",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-solis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/fp_2.jpg",
+        "title" : "Tower B — Floor Plan Layout (City View)"
+      },
+      {
+        "id" : "sobha-solis-fp-3",
+        "pageLabel" : "Page 53",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-solis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/fp_3.jpg",
+        "title" : "1-Bedroom Residence Unit Plan"
+      },
+      {
+        "id" : "sobha-solis-fp-4",
+        "pageLabel" : "Page 69",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-solis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/fp_4.jpg",
+        "title" : "1.5-Bedroom Residence Unit Plan"
+      },
+      {
+        "id" : "sobha-solis-fp-5",
+        "pageLabel" : "Page 89",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-solis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/fp_5.jpg",
+        "title" : "2-Bedroom Corner Residence Plan"
+      },
+      {
+        "id" : "sobha-solis-fp-6",
+        "pageLabel" : "Page 111",
+        "pdf" : "\/assets\/sobha\/projects\/sobha-solis\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/fp_6.jpg",
+        "title" : "3-Bedroom Signature Residence Plan"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/sobha-solis\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/sobha-solis\/hero.jpg",
+    "masterPlanImage" : "\/assets\/sobha\/projects\/sobha-solis\/masterplan.jpg"
+  },
+  "the-s" : {
+    "brochurePdf" : "\/assets\/sobha\/projects\/the-s\/brochure.pdf",
+    "floorPlans" : [
+      {
+        "id" : "the-s-fp-1",
+        "pageLabel" : "Page 34",
+        "pdf" : "\/assets\/sobha\/projects\/the-s\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/the-s\/fp_1.jpg",
+        "title" : "4-Bedroom Sky Residence Type C — Sea View (4,570+ sq. ft.)"
+      },
+      {
+        "id" : "the-s-fp-2",
+        "pageLabel" : "Page 35",
+        "pdf" : "\/assets\/sobha\/projects\/the-s\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/the-s\/fp_2.jpg",
+        "title" : "4-Bedroom Sky Residence Type D — Sea View (4,640+ sq. ft.)"
+      },
+      {
+        "id" : "the-s-fp-3",
+        "pageLabel" : "Page 36",
+        "pdf" : "\/assets\/sobha\/projects\/the-s\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/the-s\/fp_3.jpg",
+        "title" : "4-Bedroom Sky Residence Type E — Sea View (4,960+ sq. ft.)"
+      },
+      {
+        "id" : "the-s-fp-4",
+        "pageLabel" : "Page 37",
+        "pdf" : "\/assets\/sobha\/projects\/the-s\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/the-s\/fp_4.jpg",
+        "title" : "4-Bedroom Sky Residence Type F — Sea View (4,630+ sq. ft.)"
+      },
+      {
+        "id" : "the-s-fp-5",
+        "pageLabel" : "Page 38",
+        "pdf" : "\/assets\/sobha\/projects\/the-s\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/the-s\/fp_5.jpg",
+        "title" : "4-Bedroom Sky Residence Type G — Sea View (5,300+ sq. ft.)"
+      },
+      {
+        "id" : "the-s-fp-6",
+        "pageLabel" : "Page 39",
+        "pdf" : "\/assets\/sobha\/projects\/the-s\/floorplans.pdf",
+        "src" : "\/assets\/sobha\/projects\/the-s\/fp_6.jpg",
+        "title" : "5-Bedroom Trophy Sky Mansion Type B — Sea View"
+      }
+    ],
+    "gallery" : [
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/the-s\/hero.jpg",
+        "title" : "Official Exterior Perspective"
+      },
+      {
+        "category" : "Towers & Architecture",
+        "src" : "\/assets\/sobha\/projects\/the-s\/hero2.jpg",
+        "title" : "Community & Lifestyle View"
+      }
+    ],
+    "heroImage" : "\/assets\/sobha\/projects\/the-s\/hero.jpg"
+  }
+}
