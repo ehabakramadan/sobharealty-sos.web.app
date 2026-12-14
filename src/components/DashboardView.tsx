@@ -37,6 +37,7 @@ interface DashboardViewProps {
   excelCount: number;
   selectedUnit: SobhaUnit;
   currency: CurrencyCode;
+  isDark?: boolean;
   onNavigate: (section: NavSection) => void;
   onSelectTowerFilter: (towerName: string) => void;
   onOpenProposal: (unit: SobhaUnit) => void;
@@ -50,6 +51,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   excelCount,
   selectedUnit,
   currency,
+  isDark = false,
   onNavigate,
   onSelectTowerFilter,
   onOpenProposal,
@@ -149,32 +151,69 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Executive Hero Banner */}
-      <div className="relative rounded-3xl overflow-hidden bg-[#0D1626] text-white shadow-xl border border-[#C5A059]/25">
+      {/* Executive Hero Banner — Champagne Marble (Light) / Obsidian & Gold (Dark) */}
+      <div
+        className={`relative rounded-3xl overflow-hidden shadow-lg border transition-colors duration-200 ${
+          isDark
+            ? 'bg-[#0D1626] text-white border-[#C5A059]/25'
+            : 'bg-[#FAF6EE] text-[#1C2430] border-[#E5D9C3]'
+        }`}
+      >
         <img
           src={project.heroImage}
           alt={project.name}
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
+          className={`absolute inset-0 w-full h-full object-cover ${isDark ? 'opacity-35' : 'opacity-28'}`}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1626] via-[#0D1626]/85 to-[#0D1626]/30" />
+        <div
+          className={`absolute inset-0 ${
+            isDark
+              ? 'bg-gradient-to-r from-[#0D1626] via-[#0D1626]/85 to-[#0D1626]/30'
+              : 'bg-gradient-to-r from-[#FFFFFF] via-[#F7F2E7]/92 to-[#EFE6D4]/65'
+          }`}
+        />
 
         <div className="relative p-6 sm:p-9 lg:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/40 text-[#E5C98B] text-[11px] font-semibold tracking-[0.18em] uppercase">
+            <div
+              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold tracking-[0.18em] uppercase ${
+                isDark
+                  ? 'bg-[#C5A059]/15 border-[#C5A059]/40 text-[#E5C98B]'
+                  : 'bg-[#F5ECDC] border-[#E0CFAF] text-[#8C6828]'
+              }`}
+            >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{project.badge}</span>
             </div>
-            <h1 className="font-serif-luxury text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
-              {project.name} <span className="text-[#C5A059]">Sales Operating System</span>
+            <h1
+              className={`font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] ${
+                isDark ? 'text-white' : 'text-[#1C2430]'
+              }`}
+            >
+              {project.name}
+              <span
+                className={`block text-xl sm:text-2xl font-sans font-medium mt-2 ${
+                  isDark ? 'text-[#C5A059]' : 'text-[#A8813A]'
+                }`}
+              >
+                Sales Operating System
+              </span>
             </h1>
-            <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-xl">
+            <p
+              className={`text-sm sm:text-[15px] leading-relaxed max-w-xl ${
+                isDark ? 'text-slate-300' : 'text-[#4A5565]'
+              }`}
+            >
               {project.description}
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('inventory')}
-                className="px-4 py-2.5 rounded-xl bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626] font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-md"
+                className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm ${
+                  isDark
+                    ? 'bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626]'
+                    : 'bg-[#B58E47] hover:bg-[#9E7A38] text-white'
+                }`}
               >
                 <span>Explore Live Inventory</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -182,14 +221,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenProposal(selectedUnit)}
-                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/18 text-white border border-white/20 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                className={`px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer ${
+                  isDark
+                    ? 'bg-white/10 hover:bg-white/18 text-white border-white/20'
+                    : 'bg-white/90 hover:bg-white text-[#1C2430] border-[#D8CEBC]'
+                }`}
               >
                 Generate Proposal ({selectedUnit.unitNo})
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPaymentPlan(selectedUnit)}
-                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/18 text-white border border-white/20 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                className={`px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer ${
+                  isDark
+                    ? 'bg-white/10 hover:bg-white/18 text-white border-white/20'
+                    : 'bg-white/90 hover:bg-white text-[#1C2430] border-[#D8CEBC]'
+                }`}
               >
                 60/40 Payment Plan
               </button>
@@ -197,27 +244,59 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Active Unit Glass Card */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 min-w-[270px] max-w-sm">
-            <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#E5C98B] font-semibold">
+          <div
+            className={`backdrop-blur-md border rounded-2xl p-4 sm:p-5 min-w-[270px] max-w-sm ${
+              isDark
+                ? 'bg-white/10 border-white/15 text-white'
+                : 'bg-white/90 border-[#E5D9C3] text-[#1C2430] shadow-sm'
+            }`}
+          >
+            <div
+              className={`flex items-center justify-between text-[11px] uppercase tracking-widest font-semibold ${
+                isDark ? 'text-[#E5C98B]' : 'text-[#8C6828]'
+              }`}
+            >
               <span>Active Featured Unit</span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px]">
+              <span
+                className={`px-2 py-0.5 rounded-full border text-[10px] ${
+                  isDark
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }`}
+              >
                 {selectedUnit.status}
               </span>
             </div>
             <div className="mt-2 flex items-baseline justify-between gap-3">
-              <span className="font-mono-num text-xl font-bold text-white whitespace-nowrap">
+              <span
+                className={`font-mono-num text-xl font-bold whitespace-nowrap ${
+                  isDark ? 'text-white' : 'text-[#1C2430]'
+                }`}
+              >
                 {selectedUnit.unitNo}
               </span>
-              <span className="font-mono-num text-base font-bold text-[#E5C98B] whitespace-nowrap">
+              <span
+                className={`font-mono-num text-base font-bold whitespace-nowrap ${
+                  isDark ? 'text-[#E5C98B]' : 'text-[#A8813A]'
+                }`}
+              >
                 {formatMoney(selectedUnit.priceAED, currency)}
               </span>
             </div>
-            <div className="mt-1 text-xs text-slate-300">
+            <div className={`mt-1 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {selectedUnit.towerName} · {selectedUnit.unitType} · {selectedUnit.areaSqft.toLocaleString()} sq. ft.
             </div>
-            <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
-              <span>Plan: <strong className="text-white">60/40 (Dec 2029)</strong></span>
-              <span>DLD: <strong className="text-white">4%</strong></span>
+            <div
+              className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] ${
+                isDark ? 'border-white/10 text-slate-300' : 'border-[#EAE2D3] text-slate-600'
+              }`}
+            >
+              <span>
+                Plan: <strong className={isDark ? 'text-white' : 'text-[#1C2430]'}>60/40 (Dec 2029)</strong>
+              </span>
+              <span>
+                DLD: <strong className={isDark ? 'text-white' : 'text-[#1C2430]'}>4%</strong>
+              </span>
             </div>
           </div>
         </div>

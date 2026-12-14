@@ -1,3 +1,4 @@
+import { openHtmlInSameWindow } from './sameWindowModal';
 import {
   CurrencyCode,
   PaymentMilestone,
@@ -118,13 +119,7 @@ function footerHtml(meta: string, pageLabel: string): string {
 }
 
 function openPrintWindow(title: string, sheetsHtml: string) {
-  const win = window.open('', '_blank', 'width=980,height=860');
-  if (!win) {
-    window.print();
-    return;
-  }
-  win.document.open();
-  win.document.write(`<!doctype html>
+  const fullHtml = `<!doctype html>
 <html>
 <head>
   <meta charset="utf-8" />
@@ -139,8 +134,12 @@ function openPrintWindow(title: string, sheetsHtml: string) {
   </div>
   ${sheetsHtml}
 </body>
-</html>`);
-  win.document.close();
+</html>`;
+  openHtmlInSameWindow(title, fullHtml, {
+    brandLabel: 'Sobha Realty · Official Document Preview',
+    accentColor: '#C5A059',
+    headerBg: '#0D1626',
+  });
 }
 
 export function openPaymentPlanPrintWindow(params: {

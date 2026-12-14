@@ -12,6 +12,9 @@ import {
   Calculator,
   Globe2,
   Presentation,
+  FileSignature,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { CurrencyCode, FX_RATES, SobhaUnit } from './data/sobhaData';
 import {
@@ -37,8 +40,9 @@ import {
   ReservationModal,
   RoiCalculatorView,
 } from './components/RoiAndBrokersViews';
+import { SobhaContractsView } from './components/SobhaContractsView';
 
-type ExtendedNav = NavSection | 'portfolio' | 'pitch';
+type ExtendedNav = NavSection | 'portfolio' | 'contracts' | 'pitch';
 
 const NAV_ITEMS: Array<{ id: ExtendedNav; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'dashboard', label: 'Command', icon: LayoutDashboard },
@@ -49,6 +53,7 @@ const NAV_ITEMS: Array<{ id: ExtendedNav; label: string; icon: React.ComponentTy
   { id: 'gallery', label: 'Gallery', icon: Images },
   { id: 'specs', label: 'Finishing Specs', icon: ShieldCheck },
   { id: 'roi', label: 'ROI & Yield', icon: TrendingUp },
+  { id: 'contracts', label: 'Contracts & EOI', icon: FileSignature },
   { id: 'brokers', label: 'Brokers', icon: Briefcase },
   { id: 'pitch', label: 'Pitch Deck & Offer', icon: Presentation },
 ];
@@ -57,6 +62,24 @@ export default function App() {
   const [activeProjectId, setActiveProjectId] = useState<ProjectId>('sobha-central');
   const [section, setSection] = useState<ExtendedNav>('dashboard');
   const [currency, setCurrency] = useState<CurrencyCode>('AED');
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sobha_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sobha_theme', next ? 'dark' : 'light');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const [projectUnitsMap, setProjectUnitsMap] = useState<Record<ProjectId, SobhaUnit[]>>(
     INITIAL_PROJECT_UNITS
   );
@@ -107,9 +130,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#0D1626]">
-      {/* Executive Obsidian Header with Multi-Project Switcher */}
-      <header className="no-print sticky top-0 z-40 bg-[#0D1626] text-white border-b border-[#C5A059]/30 shadow-md">
+    <div
+      className={`min-h-screen flex flex-col transition-colors duration-200 ${
+        isDark ? 'bg-[#0A1120] text-slate-100' : 'bg-[#F8F6F1] text-[#1C2430]'
+      }`}
+    >
+      {/* Champagne Marble (Light) / Obsidian & Gold (Dark) Header */}
+      <header
+        className={`no-print sticky top-0 z-40 border-b shadow-sm transition-colors duration-200 ${
+          isDark
+            ? 'bg-[#0D1626] text-white border-[#C5A059]/30'
+            : 'bg-white/95 backdrop-blur-md text-[#1C2430] border-[#E8DFCE]'
+        }`}
+      >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
           <div className="min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
             {/* Brand + Multi-Project Switcher */}
@@ -119,14 +152,28 @@ export default function App() {
                 onClick={() => setSection('dashboard')}
                 className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
               >
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#8B6F38] flex items-center justify-center font-serif-luxury text-xl font-bold text-[#0D1626] shadow-xs">
+                <div
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-luxury text-xl font-bold shadow-xs ${
+                    isDark
+                      ? 'bg-gradient-to-br from-[#C5A059] to-[#8B6F38] text-[#0D1626]'
+                      : 'bg-gradient-to-br from-[#D4B06A] to-[#A8813A] text-white'
+                  }`}
+                >
                   S
                 </div>
                 <div>
-                  <div className="font-serif-luxury text-xl font-bold tracking-[0.14em] leading-none text-white">
-                    SOBHA <span className="text-[#C5A059]">REALTY</span>
+                  <div
+                    className={`font-serif-luxury text-xl font-bold tracking-[0.14em] leading-none ${
+                      isDark ? 'text-white' : 'text-[#1C2430]'
+                    }`}
+                  >
+                    SOBHA <span className={isDark ? 'text-[#C5A059]' : 'text-[#B58E47]'}>REALTY</span>
                   </div>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-0.5">
+                  <div
+                    className={`text-[10px] uppercase tracking-[0.2em] mt-0.5 ${
+                      isDark ? 'text-slate-400' : 'text-slate-500'
+                    }`}
+                  >
                     Multi-Project SOS Platform
                   </div>
                 </div>
@@ -141,18 +188,30 @@ export default function App() {
                     setActiveProjectId(e.target.value as ProjectId);
                     setTowerFilter('ALL');
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-[#16233B] border border-[#C5A059]/45 text-[#E5C98B] text-xs font-bold cursor-pointer focus:outline-none focus:border-[#C5A059]"
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer focus:outline-none ${
+                    isDark
+                      ? 'bg-[#16233B] border-[#C5A059]/45 text-[#E5C98B] focus:border-[#C5A059]'
+                      : 'bg-[#F8F6F1] border-[#DFD4C0] text-[#1C2430] focus:border-[#B58E47]'
+                  }`}
                 >
                   <optgroup label="Dubai Projects (10 Developments · 3,629 Units)">
                     {SOBHA_PROJECTS.filter((p) => p.emirate === 'Dubai').map((p) => (
-                      <option key={p.id} value={p.id} className="bg-[#0D1626] text-white">
+                      <option
+                        key={p.id}
+                        value={p.id}
+                        className={isDark ? 'bg-[#0D1626] text-white' : 'bg-white text-[#1C2430]'}
+                      >
                         {p.name} ({projectUnitsMap[p.id].length.toLocaleString()} units)
                       </option>
                     ))}
                   </optgroup>
                   <optgroup label="Umm Al Quwain Projects (2 Developments · 1,809 Units)">
                     {SOBHA_PROJECTS.filter((p) => p.emirate === 'Umm Al Quwain').map((p) => (
-                      <option key={p.id} value={p.id} className="bg-[#0D1626] text-white">
+                      <option
+                        key={p.id}
+                        value={p.id}
+                        className={isDark ? 'bg-[#0D1626] text-white' : 'bg-white text-[#1C2430]'}
+                      >
                         {p.name} ({projectUnitsMap[p.id].length.toLocaleString()} units)
                       </option>
                     ))}
@@ -166,38 +225,73 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setPaymentPlanUnit(selectedUnit)}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-100 cursor-pointer"
+                className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                  isDark
+                    ? 'bg-white/8 hover:bg-white/15 border-white/15 text-slate-100'
+                    : 'bg-[#F8F6F1] hover:bg-[#EFE8DA] border-[#E8DFCE] text-[#1C2430]'
+                }`}
               >
-                <Calculator className="w-3.5 h-3.5 text-[#C5A059]" />
+                <Calculator className={`w-3.5 h-3.5 ${isDark ? 'text-[#C5A059]' : 'text-[#B58E47]'}`} />
                 <span>60/40 Plan</span>
               </button>
               <button
                 type="button"
                 onClick={() => setProposalUnit(selectedUnit)}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626] text-xs font-bold cursor-pointer"
+                className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                  isDark
+                    ? 'bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626]'
+                    : 'bg-[#B58E47] hover:bg-[#9E7A38] text-white shadow-xs'
+                }`}
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span className="whitespace-nowrap">Proposal · {selectedUnit.unitNo}</span>
               </button>
 
-              <div className="inline-flex p-0.5 rounded-lg bg-white/10 border border-white/15">
+              <div
+                className={`inline-flex p-0.5 rounded-lg border ${
+                  isDark ? 'bg-white/10 border-white/15' : 'bg-[#F1ECE1] border-[#E5D9C3]'
+                }`}
+              >
                 {(Object.keys(FX_RATES) as CurrencyCode[]).map((code) => (
                   <button
                     key={code}
                     type="button"
                     onClick={() => setCurrency(code)}
-                    className={`px-2 py-1 rounded-md text-[11px] font-mono-num font-bold cursor-pointer ${
-                      currency === code ? 'bg-[#C5A059] text-[#0D1626]' : 'text-slate-300 hover:text-white'
+                    className={`px-2 py-1 rounded-md text-[11px] font-mono-num font-bold cursor-pointer transition-colors ${
+                      currency === code
+                        ? isDark
+                          ? 'bg-[#C5A059] text-[#0D1626]'
+                          : 'bg-[#B58E47] text-white shadow-2xs'
+                        : isDark
+                        ? 'text-slate-300 hover:text-white'
+                        : 'text-slate-600 hover:text-[#1C2430]'
                     }`}
                   >
                     {code}
                   </button>
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                title={isDark ? 'Switch to Champagne Marble (Light Mode)' : 'Switch to Obsidian & Gold (Dark Mode)'}
+                className={`p-2 rounded-lg border cursor-pointer transition-colors ${
+                  isDark
+                    ? 'bg-white/10 hover:bg-white/18 border-white/15 text-[#E5C98B]'
+                    : 'bg-[#F8F6F1] hover:bg-[#EFE8DA] border-[#E8DFCE] text-[#8C6828]'
+                }`}
+              >
+                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 overflow-x-auto pb-2.5 pt-0.5 scrollbar-thin">
+          <nav
+            className={`flex items-center gap-1 overflow-x-auto pb-2.5 pt-1 scrollbar-thin ${
+              isDark ? 'border-t border-white/8' : 'border-t border-[#EFE8DA]'
+            }`}
+          >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = section === item.id;
@@ -208,8 +302,12 @@ export default function App() {
                   onClick={() => setSection(item.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
                     active
-                      ? 'bg-[#C5A059]/20 text-[#E5C98B] border border-[#C5A059]/45'
-                      : 'text-slate-300 hover:text-white hover:bg-white/8 border border-transparent'
+                      ? isDark
+                        ? 'bg-[#C5A059]/20 text-[#E5C98B] border border-[#C5A059]/45'
+                        : 'bg-[#F5ECDC] text-[#8C6828] border border-[#E0CFAF]'
+                      : isDark
+                      ? 'text-slate-300 hover:text-white hover:bg-white/8 border border-transparent'
+                      : 'text-slate-600 hover:text-[#1C2430] hover:bg-[#F8F6F1] border border-transparent'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -229,6 +327,7 @@ export default function App() {
             excelCount={ALL_EXCEL_UNITS.length}
             selectedUnit={selectedUnit}
             currency={currency}
+            isDark={isDark}
             onNavigate={setSection}
             onSelectTowerFilter={setTowerFilter}
             onOpenProposal={setProposalUnit}
@@ -297,6 +396,15 @@ export default function App() {
           <RoiCalculatorView project={activeProject} unit={selectedUnit} currency={currency} />
         )}
         {section === 'brokers' && <BrokersView unit={selectedUnit} currency={currency} />}
+        {section === 'contracts' && (
+          <SobhaContractsView
+            project={activeProject}
+            units={activeUnits}
+            selectedUnit={selectedUnit}
+            currency={currency}
+            onSelectUnit={handleSelectUnit}
+          />
+        )}
         {section === 'pitch' && (
           <PitchDeckView
             currency={currency}

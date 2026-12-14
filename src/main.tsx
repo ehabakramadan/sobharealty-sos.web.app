@@ -2,6 +2,13 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { installSameWindowLinkInterceptor } from './utils/sameWindowModal';
+
+installSameWindowLinkInterceptor({
+  brandLabel: 'Sobha Realty · Document Viewer',
+  accentColor: '#C5A059',
+  headerBg: '#0D1626',
+});
 
 // Unregister any stale service workers from earlier apps on the same localhost port
 if ('serviceWorker' in navigator) {
