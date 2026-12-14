@@ -1,7 +1,8 @@
 {
   "hosting": {
+    "site": "sobharealty",
     "public": "dist",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.mp4", "**/*.pdf"],
     "rewrites": [{ "source": "**", "destination": "/index.html" }]
   }
 }

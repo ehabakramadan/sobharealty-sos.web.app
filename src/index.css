@@ -34,3 +34,79 @@
     display: none !important;
   }
 }
+
+/* Global Glass-Transparency across all Sobha Realty pages */
+.sobha-root main .bg-white,
+.sobha-root footer.bg-white {
+  background-color: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.sobha-root main .bg-white\/90 {
+  background-color: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Full Obsidian Glass Dark Mode across all Sobha Realty pages */
+.sobha-dark main .bg-white,
+.sobha-dark main .bg-white\/90,
+.sobha-dark main .bg-\[\#FAF6EE\],
+.sobha-dark main .bg-\[\#FAF8F3\],
+.sobha-dark main .bg-\[\#F8F6F1\],
+.sobha-dark main .bg-\[\#F7F6F2\],
+.sobha-dark main .bg-\[\#FDFCF9\],
+.sobha-dark main .bg-slate-50,
+.sobha-dark main .bg-slate-100,
+.sobha-dark footer.bg-white {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(197, 160, 89, 0.22) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sobha-dark main .bg-white:hover,
+.sobha-dark main button.bg-white:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(197, 160, 89, 0.45) !important;
+}
+
+.sobha-dark main .text-\[\#0D1626\],
+.sobha-dark main .text-\[\#1C2430\],
+.sobha-dark main .text-slate-900,
+.sobha-dark main .text-slate-800,
+.sobha-dark footer .text-\[\#0D1626\] {
+  color: #F8FAFC !important;
+}
+
+.sobha-dark main .text-slate-700,
+.sobha-dark main .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+
+.sobha-dark main .text-slate-500,
+.sobha-dark footer {
+  color: #94A3B8 !important;
+}
+
+.sobha-dark main .text-\[\#8B6F38\],
+.sobha-dark main .text-\[\#8C6828\],
+.sobha-dark main .text-\[\#A8813A\] {
+  color: #E5C98B !important;
+}
+
+.sobha-dark main .border-\[\#E6E2D8\],
+.sobha-dark main .border-\[\#E5D9C3\],
+.sobha-dark main .border-\[\#DFD4C0\],
+.sobha-dark main .border-\[\#E8DFCE\],
+.sobha-dark footer {
+  border-color: rgba(197, 160, 89, 0.22) !important;
+}
+
+.sobha-dark main input,
+.sobha-dark main select,
+.sobha-dark main textarea {
+  background-color: rgba(13, 22, 38, 0.72) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(197, 160, 89, 0.35) !important;
+}

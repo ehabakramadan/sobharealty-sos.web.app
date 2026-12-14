@@ -151,94 +151,52 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Executive Hero Banner — Champagne Marble (Light) / Obsidian & Gold (Dark) */}
-      <div
-        className={`relative rounded-3xl overflow-hidden shadow-lg border transition-colors duration-200 ${
-          isDark
-            ? 'bg-[#0D1626] text-white border-[#C5A059]/25'
-            : 'bg-[#FAF6EE] text-[#1C2430] border-[#E5D9C3]'
-        }`}
-      >
+      {/* Executive Hero Banner — Rich Full-Color Photography with Editorial Scrim */}
+      <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#C5A059]/25 bg-[#0D1626] text-white">
         <img
           src={project.heroImage}
           alt={project.name}
-          className={`absolute inset-0 w-full h-full object-cover ${isDark ? 'opacity-35' : 'opacity-28'}`}
+          className="absolute inset-0 w-full h-full object-cover opacity-100 transition-all duration-500"
         />
-        <div
-          className={`absolute inset-0 ${
-            isDark
-              ? 'bg-gradient-to-r from-[#0D1626] via-[#0D1626]/85 to-[#0D1626]/30'
-              : 'bg-gradient-to-r from-[#FFFFFF] via-[#F7F2E7]/92 to-[#EFE6D4]/65'
-          }`}
-        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1626]/82 via-[#0D1626]/42 to-[#0D1626]/12" />
 
-        <div className="relative p-6 sm:p-9 lg:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold tracking-[0.18em] uppercase ${
-                isDark
-                  ? 'bg-[#C5A059]/15 border-[#C5A059]/40 text-[#E5C98B]'
-                  : 'bg-[#F5ECDC] border-[#E0CFAF] text-[#8C6828]'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1626]/85 backdrop-blur-sm border border-[#C5A059]/70 text-[#E5C98B] text-[11px] font-bold tracking-[0.18em] uppercase shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#E5C98B]" />
               <span>{project.badge}</span>
             </div>
-            <h1
-              className={`font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] ${
-                isDark ? 'text-white' : 'text-[#1C2430]'
-              }`}
-            >
+            <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-sm">
               {project.name}
-              <span
-                className={`block text-xl sm:text-2xl font-sans font-medium mt-2 ${
-                  isDark ? 'text-[#C5A059]' : 'text-[#A8813A]'
-                }`}
-              >
+              <span className="block text-xl sm:text-2xl font-sans font-semibold mt-2 text-[#E5C98B]">
                 Sales Operating System
               </span>
             </h1>
-            <p
-              className={`text-sm sm:text-[15px] leading-relaxed max-w-xl ${
-                isDark ? 'text-slate-300' : 'text-[#4A5565]'
-              }`}
-            >
+            <p className="text-sm sm:text-[15px] font-medium leading-relaxed max-w-xl text-slate-100 drop-shadow-xs">
               {project.description}
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('inventory')}
-                className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm ${
-                  isDark
-                    ? 'bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626]'
-                    : 'bg-[#B58E47] hover:bg-[#9E7A38] text-white'
-                }`}
+                className="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626]"
               >
-                <span>Explore Live Inventory</span>
+                <span>Live Inventory</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onOpenProposal(selectedUnit)}
-                className={`px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer ${
-                  isDark
-                    ? 'bg-white/10 hover:bg-white/18 text-white border-white/20'
-                    : 'bg-white/90 hover:bg-white text-[#1C2430] border-[#D8CEBC]'
-                }`}
+                className="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-white/25"
               >
-                Generate Proposal ({selectedUnit.unitNo})
+                Unit Proposal
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPaymentPlan(selectedUnit)}
-                className={`px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer ${
-                  isDark
-                    ? 'bg-white/10 hover:bg-white/18 text-white border-white/20'
-                    : 'bg-white/90 hover:bg-white text-[#1C2430] border-[#D8CEBC]'
-                }`}
+                className="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-colors cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border-white/25"
               >
-                60/40 Payment Plan
+                Payment Schedule
               </button>
             </div>
           </div>

@@ -131,8 +131,8 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors duration-200 ${
-        isDark ? 'bg-[#0A1120] text-slate-100' : 'bg-[#F8F6F1] text-[#1C2430]'
+      className={`sobha-root min-h-screen flex flex-col transition-colors duration-200 ${
+        isDark ? 'sobha-dark bg-[#0A1120] text-slate-100' : 'bg-[#F8F6F1] text-[#1C2430]'
       }`}
     >
       {/* Champagne Marble (Light) / Obsidian & Gold (Dark) Header */}
@@ -150,32 +150,21 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSection('dashboard')}
-                className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+                className="text-left cursor-pointer shrink-0 py-0.5"
               >
                 <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif-luxury text-xl font-bold shadow-xs ${
-                    isDark
-                      ? 'bg-gradient-to-br from-[#C5A059] to-[#8B6F38] text-[#0D1626]'
-                      : 'bg-gradient-to-br from-[#D4B06A] to-[#A8813A] text-white'
+                  className={`font-serif-luxury text-xl sm:text-[22px] font-bold tracking-[0.14em] leading-none ${
+                    isDark ? 'text-white' : 'text-[#1C2430]'
                   }`}
                 >
-                  S
+                  SOBHA <span className={isDark ? 'text-[#C5A059]' : 'text-[#B58E47]'}>REALTY</span>
                 </div>
-                <div>
-                  <div
-                    className={`font-serif-luxury text-xl font-bold tracking-[0.14em] leading-none ${
-                      isDark ? 'text-white' : 'text-[#1C2430]'
-                    }`}
-                  >
-                    SOBHA <span className={isDark ? 'text-[#C5A059]' : 'text-[#B58E47]'}>REALTY</span>
-                  </div>
-                  <div
-                    className={`text-[10px] uppercase tracking-[0.2em] mt-0.5 ${
-                      isDark ? 'text-slate-400' : 'text-slate-500'
-                    }`}
-                  >
-                    Multi-Project SOS Platform
-                  </div>
+                <div
+                  className={`text-[10px] uppercase tracking-[0.2em] mt-1 ${
+                    isDark ? 'text-slate-400' : 'text-slate-500'
+                  }`}
+                >
+                  Multi-Project SOS Platform
                 </div>
               </button>
 
@@ -220,33 +209,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Controls */}
+            {/* Right Controls: Currency + Theme Toggle only (actions live in Hero Banner) */}
             <div className="flex items-center gap-2 sm:gap-2.5">
-              <button
-                type="button"
-                onClick={() => setPaymentPlanUnit(selectedUnit)}
-                className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
-                  isDark
-                    ? 'bg-white/8 hover:bg-white/15 border-white/15 text-slate-100'
-                    : 'bg-[#F8F6F1] hover:bg-[#EFE8DA] border-[#E8DFCE] text-[#1C2430]'
-                }`}
-              >
-                <Calculator className={`w-3.5 h-3.5 ${isDark ? 'text-[#C5A059]' : 'text-[#B58E47]'}`} />
-                <span>60/40 Plan</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setProposalUnit(selectedUnit)}
-                className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
-                  isDark
-                    ? 'bg-[#C5A059] hover:bg-[#b58e47] text-[#0D1626]'
-                    : 'bg-[#B58E47] hover:bg-[#9E7A38] text-white shadow-xs'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span className="whitespace-nowrap">Proposal · {selectedUnit.unitNo}</span>
-              </button>
-
               <div
                 className={`inline-flex p-0.5 rounded-lg border ${
                   isDark ? 'bg-white/10 border-white/15' : 'bg-[#F1ECE1] border-[#E5D9C3]'
