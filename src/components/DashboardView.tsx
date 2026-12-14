@@ -160,7 +160,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0D1626]/82 via-[#0D1626]/42 to-[#0D1626]/12" />
 
-        <div className="relative p-6 sm:p-8 min-h-[268px] sm:min-h-[284px] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="relative p-6 sm:p-8 min-h-[296px] sm:min-h-[320px] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1626]/85 backdrop-blur-sm border border-[#C5A059]/70 text-[#E5C98B] text-[11px] font-bold tracking-[0.18em] uppercase shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#E5C98B]" />
@@ -172,7 +172,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 Sales Operating System
               </span>
             </h1>
-            <p className="text-sm font-medium leading-relaxed max-w-2xl text-slate-100 drop-shadow-xs line-clamp-2">
+            <p className="text-sm sm:text-[15px] font-medium leading-relaxed max-w-xl text-slate-100 drop-shadow-xs line-clamp-3">
               {project.description}
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
